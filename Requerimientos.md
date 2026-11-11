@@ -23,6 +23,20 @@
 |RF-20|	El sistema debe asignar automáticamente 500 puntos al jugador cuando su saldo llegue a cero después de perder una partida.|
 |RF-21|	El sistema debe registrar el valor de la apuesta realizada en el historial de partidas.|
 |RF-22|	El sistema debe mostrar el saldo actualizado del jugador después de finalizar cada partida.|
+|RF-23|	El sistema debe finalizar automáticamente el turno del jugador cuando supere los 21 puntos.|
+|RF-24|	El crupier debe solicitar cartas mientras tenga menos de 17 puntos y plantarse con 17 o más.|
+|RF-25|	El sistema debe identificar un Blackjack natural cuando las dos primeras cartas sean un As y una carta con valor de 10.|
+|RF-26|	El sistema debe diferenciar un Blackjack natural de una puntuación de 21 obtenida con tres o más cartas.|
+|RF-27|	El sistema debe ejecutar automáticamente el turno del crupier después de que el jugador se plante.|
+|RF-28|	El sistema debe impedir acciones cuando la partida haya finalizado.|
+|RF-29|	El sistema debe aplicar un pago de 3:2 cuando el jugador consiga Blackjack natural y el crupier no tenga Blackjack natural.|
+|RF-30|	El sistema debe permitir duplicar la apuesta inicial bajo las condiciones establecidas.|
+|RF-31|	Al doblar la apuesta, el sistema debe descontar una cantidad adicional igual a la apuesta original y repartir una sola carta adicional.|
+|RF-32|	El sistema debe permitir dividir las dos cartas iniciales cuando tengan el mismo valor.|
+|RF-33|	Al dividir las cartas, el sistema debe crear dos manos independientes y exigir una apuesta adicional igual a la inicial.|
+|RF-34|	El sistema debe calcular y liquidar los resultados de cada mano dividida de manera independiente.|
+|RF-35|	El sistema debe validar que el usuario tenga saldo suficiente antes de doblar o dividir.|
+|RF-36|	El sistema debe impedir modificar las apuestas después de ejecutar acciones que no permitan realizar dichas modificaciones.|
 
 ## REQUERIMIENTOS NO FUNCIONALES
 |Nro|Descripción|
