@@ -4,10 +4,6 @@
 
 title DIAGRAMA UML DEFINITIVO - BLACKJACK
 
-' =====================================================
-' CONFIGURACIÓN VISUAL
-' =====================================================
-
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam linetype ortho
@@ -40,11 +36,6 @@ skinparam enum {
 }
 
 hide empty members
-
-' =====================================================
-' 1. MODEL
-' 8 CLASES + 5 ENUMS = 13 ELEMENTOS
-' =====================================================
 
 package "model" as pModel {
 
@@ -200,10 +191,6 @@ package "model" as pModel {
     }
 }
 
-' =====================================================
-' 2. DTO
-' =====================================================
-
 package "dto" as pDTO {
 
     class UsuarioDTO {
@@ -251,10 +238,6 @@ package "dto" as pDTO {
     }
 }
 
-' =====================================================
-' 3. FACTORY
-' =====================================================
-
 package "factory" as pFactory {
 
     abstract class CartaFactory {
@@ -271,10 +254,6 @@ package "factory" as pFactory {
         + crearMazo(): Mazo
     }
 }
-
-' =====================================================
-' 4. STATE
-' =====================================================
 
 package "state" as pState {
 
@@ -314,10 +293,6 @@ package "state" as pState {
     }
 }
 
-' =====================================================
-' 5. STRATEGY
-' =====================================================
-
 package "strategy" as pStrategy {
 
     interface EstrategiaCrupier {
@@ -328,10 +303,6 @@ package "strategy" as pStrategy {
         + debePedirCarta(mano: Mano): boolean
     }
 }
-
-' =====================================================
-' 6. SERVICE
-' =====================================================
 
 package "service" as pService {
 
@@ -402,10 +373,6 @@ package "service" as pService {
     }
 }
 
-' =====================================================
-' 7. DAO
-' =====================================================
-
 package "dao" as pDAO {
 
     class UsuarioDAO {
@@ -433,10 +400,6 @@ package "dao" as pDAO {
     }
 }
 
-' =====================================================
-' 8. DATABASE
-' =====================================================
-
 package "database" as pDatabase {
 
     class ConexionBD {
@@ -448,10 +411,6 @@ package "database" as pDatabase {
         + cerrarConexion(conexion: Connection): void
     }
 }
-
-' =====================================================
-' 9. CONTROLLER
-' =====================================================
 
 package "controller" as pController {
 
@@ -488,10 +447,6 @@ package "controller" as pController {
     }
 }
 
-' =====================================================
-' 10. UTIL
-' =====================================================
-
 package "util" as pUtil {
 
     class Validador {
@@ -511,10 +466,6 @@ package "util" as pUtil {
         {static} + PAGO_NORMAL: double = 2.0
     }
 }
-
-' =====================================================
-' 11. VIEW
-' =====================================================
 
 package "view" as pView {
 
@@ -594,17 +545,9 @@ package "view" as pView {
     }
 }
 
-' =====================================================
-' 12. MAIN
-' =====================================================
-
 class Main {
     {static} + main(args: String[]): void
 }
-
-' =====================================================
-' RELACIONES DEL MODELO
-' =====================================================
 
 Usuario "1" -- "0..*" Partida : participa
 Partida "1" *-- "1" Mazo : contiene
@@ -624,20 +567,12 @@ Carta --> ValorCarta
 HistorialPartida --> Resultado
 HistorialPartida --> TipoMovimiento
 
-' =====================================================
-' RELACIONES FACTORY METHOD
-' =====================================================
-
 CartaFactory <|-- CartaFactoryEstandar
 MazoFactory --> CartaFactory : utiliza
 CartaFactory ..> Carta : crea
 CartaFactory ..> Palo
 CartaFactory ..> ValorCarta
 MazoFactory ..> Mazo : construye
-
-' =====================================================
-' RELACIONES STATE
-' =====================================================
 
 Estado <|.. EstadoInicial
 Estado <|.. EstadoTurnoJugador
@@ -649,17 +584,9 @@ EstadoTurnoJugador ..> Partida
 EstadoTurnoCrupier ..> Partida
 EstadoFinalizado ..> Partida
 
-' =====================================================
-' RELACIONES STRATEGY
-' =====================================================
-
 EstrategiaCrupier <|.. EstrategiaClasica
 JuegoService --> EstrategiaCrupier : utiliza
 EstrategiaCrupier ..> Mano
-
-' =====================================================
-' RELACIONES OBSERVER
-' =====================================================
 
 Sujeto <|.. JuegoService
 Observador <|.. PanelMesa
@@ -667,10 +594,6 @@ Observador <|.. PanelMesa
 JuegoService "1" o-- "0..*" Observador : notifica
 JuegoService ..> PartidaDTO : publica
 PanelMesa ..> PartidaDTO : recibe
-
-' =====================================================
-' RELACIONES SERVICE
-' =====================================================
 
 JuegoService --> ApuestaService
 JuegoService --> PuntuacionService
@@ -700,10 +623,6 @@ PuntuacionService ..> Mano
 PuntuacionService ..> ManoJugador
 PuntuacionService ..> Resultado
 
-' =====================================================
-' RELACIONES DAO Y DATABASE
-' =====================================================
-
 UsuarioDAO --> ConexionBD
 PartidaDAO --> ConexionBD
 MovimientoPuntosDAO --> ConexionBD
@@ -712,10 +631,6 @@ UsuarioDAO ..> Usuario
 PartidaDAO ..> HistorialPartida
 PartidaDAO ..> HistorialDTO
 MovimientoPuntosDAO ..> TipoMovimiento
-
-' =====================================================
-' RELACIONES CONTROLLER
-' =====================================================
 
 JuegoController --> JuegoService
 UsuarioController --> UsuarioService
@@ -726,10 +641,6 @@ JuegoController ..> PartidaDTO
 UsuarioController ..> UsuarioDTO
 ApuestaController ..> ApuestaDTO
 HistorialController ..> HistorialDTO
-
-' =====================================================
-' RELACIONES VIEW
-' =====================================================
 
 VentanaPrincipal *-- PanelMenu
 VentanaPrincipal *-- PanelMesa
@@ -747,10 +658,6 @@ PanelCrupier ..> CartaDTO
 PanelApuestas ..> ApuestaDTO
 PanelHistorial ..> HistorialDTO
 DialogoResultado ..> Resultado
-
-' =====================================================
-' DEPENDENCIAS ENTRE PAQUETES
-' =====================================================
 
 pController ..> pService : utiliza
 pController ..> pDTO : recibe y entrega
