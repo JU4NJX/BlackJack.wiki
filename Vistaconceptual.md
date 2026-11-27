@@ -1,5 +1,5 @@
 ## Diagrama de paquetes
-
+```mermaid
 @startuml Blackjack_Definitivo
 
 title DIAGRAMA UML DEFINITIVO - BLACKJACK
@@ -691,3 +691,4 @@ Main ..> pDatabase : conexión
 Main ..> pView : inicia interfaz
 
 @enduml
+```
