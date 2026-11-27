@@ -13,7 +13,7 @@
 |RF-10|	El sistema debe mostrar el resultado de cada partida, indicando si el jugador ganó, perdió o empató.|
 |RF-11|	El sistema debe registrar la cantidad de puntos ganados o perdidos en cada partida.|
 |RF-12|	El sistema debe actualizar automáticamente el saldo de puntos del usuario al finalizar cada partida, según el resultado obtenido y la apuesta realizada.|
-|RF-13|	El sistema debe permitir al jugador realizar apuestas de 50, 100, 500 o 1000 puntos antes de iniciar una partida.|
+|RF-13|	El sistema debe permitir al jugador realizar apuestas de 100, 200, 500 o 1000 puntos antes de iniciar una partida.|
 |RF-14|	El sistema debe permitir al jugador apostar la totalidad de los puntos disponibles en su cuenta.|
 |RF-15|	El sistema debe validar que el jugador tenga saldo suficiente para realizar la apuesta seleccionada.|
 |RF-16|	El sistema debe impedir que el jugador modifique el valor de su apuesta una vez iniciada la partida.|
